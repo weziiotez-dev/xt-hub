@@ -11,14 +11,10 @@ local games = {
 }
 
 local env = getgenv()
-local run, loader = env.XT_Run, env.__XTLDR
-if type(run) == "table" and run.game == game then
-    local up = type(loader) == "table" and loader.game == game and loader.up
-    if up and up() or not up and os.clock() - run.at < 30 then
-        return
-    end
+if type(env.XT_Run) == "table" and env.XT_Run.game == game then
+    return
 end
-env.XT_Run = { game = game, at = os.clock() }
+env.XT_Run = { game = game }
 
 if games[game.GameId] then
     task.wait(math.random())
